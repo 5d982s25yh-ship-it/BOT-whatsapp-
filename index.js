@@ -21,7 +21,7 @@ async function start() {
     auth: state,
     logger: pino({ level: 'silent' }),
     browser: ['Bot', 'Chrome', '1.0'],
-    printQRInTerminal: true,
+    printQRInTerminal: false,
   });
 
   sock.ev.on('creds.update', saveCreds);
