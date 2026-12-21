@@ -21,21 +21,12 @@ async function start() {
     auth: state,
     logger: pino({ level: 'silent' }),
     browser: ['Bot', 'Chrome', '1.0'],
-    printQRInTerminal: false,
+    printQRInTerminal: true,
   });
 
   sock.ev.on('creds.update', saveCreds);
 
-  // Se non è ancora collegato, chiede il codice UNA VOLTA SOLA
-  if (!state.creds.registered) {
-    setTimeout(async () => {
-      try {
-        const code = await sock.requestPairingCode(PHONE);
-        console.log('CODICE COLLEGAMENTO: ' + code);
-      } catch (e) {
-        console.log('Errore codice: ' + e.message);
-      }
-    }, 4000);
+  
   }
 
   sock.ev.on('connection.update', (update) => {
